@@ -34,6 +34,32 @@ To ensure compatibility, the following specifications are mandatory:
 ### ⚠️ Mandatory Compliance
 All the above requirements are **mandatory**. Integration will not be possible if any of these criteria are unmet.
 
+### Image Orientation Correction Tool on ATIS.cloud
+To help manufacturers correctly orient their **E57 images**, ATIS.cloud provides a dedicated Image Orientation Tool. This tool is available exclusively for logged-in users and can be accessed by adding `AtisImageCompatibility=true` to the URL parameters.
+
+#### How to Access the Tool
+To use the tool, modify the ATIS.cloud project URL by appending `&AtisImageCompatibility=true` at the end. 
+
+For example, if your base URL is:
+`https://webapp.atis.cloud/prism/?project=123e4567-e89b-12d3-a456-426614174000`
+
+Modify it as follows:
+`https://webapp.atis.cloud/prism/?project=123e4567-e89b-12d3-a456-426614174000&AtisImageCompatibility=true`
+
+#### How to Use the Tool
+1. Upload your **E57 file** to a project in ATIS.cloud.
+2. Open the project.
+3. Modify the URL by appending `&AtisImageCompatibility=true` to enable the tool.
+4. The tool provides **three sliders** to adjust the **rotation** between **0° and 360°** for the **X, Y, and Z axes**.
+5. Adjust the sliders until your images appear **correctly aligned**.
+6. Apply the **same rotation values** to your images when writing them into the **E57 file**, respecting the order **X → Y → Z**.
+7. Re-upload the **corrected E57 file**.
+8. If the correction is applied properly, your images should now be **properly oriented**.
+
+#### Important Note:
+- The **rotation values must be applied in the exact order: X → Y → Z**.
+- Failing to follow this order may result in incorrect image orientation.
+
 ### Example XML Structure for E57 Files
 Below is an example of how the `vectorChild` for an image should be structured in the XML section of the E57 file:
 
